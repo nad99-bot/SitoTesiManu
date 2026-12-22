@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FormattaTesi — Pulizia e Formattazione Automatica</title>
+  <title>FormattaTesi — per Apple Pages</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -11,15 +11,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #f5f6fa;
       color: #1c2230;
-      padding: 24px 16px;
+      padding: 20px 16px 40px;
     }
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1120px; margin: 0 auto; }
     header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     header h1 {
       margin: 0;
@@ -27,49 +24,81 @@
       font-size: 2rem;
       color: #1f3961;
     }
-    header p {
-      margin: 6px 0 0;
-      color: #5c667a;
-      font-size: 0.95rem;
+    header p { margin: 4px 0 0; color: #5c667a; font-size: 0.92rem; }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
     }
+    .tabs button {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid #d4dae6;
+      background: #fff;
+      color: #344054;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tabs button.active {
+      background: #1f3961;
+      color: #fff;
+      border-color: #1f3961;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
     }
-    @media (max-width: 800px) {
-      .grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+
     .box {
       background: #ffffff;
       border: 1px solid #dfe4ee;
       border-radius: 10px;
       padding: 16px;
       box-shadow: 0 2px 10px rgba(20, 30, 50, 0.05);
-      display: flex;
-      flex-direction: column;
+      margin-bottom: 16px;
     }
     .box h2 {
-      margin: 0 0 10px;
-      font-size: 0.95rem;
-      color: #445066;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: #1f3961;
     }
-    textarea {
+
+    textarea, input, select {
       width: 100%;
-      min-height: 360px;
       border: 1px solid #d4dae6;
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 0.95rem;
-      line-height: 1.5;
-      resize: vertical;
+      border-radius: 7px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
       font-family: inherit;
+      background: #fff;
     }
+    textarea { min-height: 330px; line-height: 1.5; resize: vertical; }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #445066;
+      margin-bottom: 10px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
     #output {
-      min-height: 360px;
+      min-height: 330px;
       border: 1px solid #e6e0c8;
       border-radius: 8px;
       padding: 16px 20px;
@@ -79,40 +108,63 @@
       line-height: 1.5;
       text-align: justify;
       overflow-y: auto;
-      white-space: pre-wrap;
     }
-    #output p {
-      margin: 0 0 10px;
-      text-indent: 0.5cm;
-    }
+    #output p { margin: 0 0 10px; text-indent: 0.5cm; }
+
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-top: 12px;
     }
-    button {
-      padding: 9px 16px;
+    button.btn {
+      padding: 8px 14px;
       border-radius: 7px;
-      border: 1px solid #dfe4ee;
-      background: #ffffff;
+      border: 1px solid #d4dae6;
+      background: #fff;
       color: #1c2230;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
     }
-    button:hover { background: #f0f2f8; }
+    button.btn:hover { background: #f0f2f8; }
     button.primary {
       background: #1f3961;
-      color: #ffffff;
+      color: #fff;
       border-color: #1f3961;
     }
     button.primary:hover { background: #162947; }
-    #log {
-      margin-top: 14px;
-      font-size: 0.85rem;
+    button.danger { color: #b42318; border-color: #f3c6c2; background: #fff5f5; }
+    button.sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    .log {
+      margin-top: 10px;
+      font-size: 0.84rem;
       color: #1f7a4c;
-      min-height: 20px;
+      min-height: 18px;
+    }
+
+    .source-card {
+      border: 1px solid #dfe4ee;
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .source-meta {
+      font-size: 0.78rem;
+      color: #5c667a;
+      margin-bottom: 6px;
+    }
+    .note-preview {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+      line-height: 1.3;
+      background: #fffef9;
+      border: 1px solid #e6e0c8;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
     }
   </style>
 </head>
@@ -120,117 +172,172 @@
   <div class="container">
     <header>
       <h1>FormattaTesi</h1>
-      <p>Incolla il tuo testo a sinistra: viene pulito e formattato in automatico in Times New Roman 12, interlinea 1,5, giustificato.</p>
+      <p>Formattazione automatica e archivio note a piè di pagina per Apple Pages</p>
     </header>
 
-    <div class="grid">
-      <div class="box">
-        <h2><span>Testo originale</span></h2>
-        <textarea id="input" placeholder="Incolla qui il tuo paragrafo (es.: Secondo l' autore, in op. cit. p.52, ed allora &quot;il testo&quot;  cambia - come dice Eco - così...)."></textarea>
-        <div class="actions">
-          <button class="primary" onclick="formatta()">Formatta automaticamente</button>
-          <button onclick="svuota()">Pulisci</button>
+    <div class="tabs">
+      <button class="active" onclick="switchTab('formatta', this)">1. Formatta testo</button>
+      <button onclick="switchTab('fonti', this)">2. Fonti &amp; Note a piè di pagina</button>
+    </div>
+
+    <!-- SEZIONE 1: FORMATTAZIONE -->
+    <section id="tab-formatta" class="panel active">
+      <div class="grid">
+        <div class="box">
+          <h2>Testo originale</h2>
+          <textarea id="input" placeholder="Incolla qui il tuo paragrafo (es.: Secondo l' autore, in op. cit. p.52, ed allora &quot;il testo&quot;  cambia - come dice Eco - così...)."></textarea>
+          <div class="actions">
+            <button class="btn primary" onclick="formatta()">Formatta automaticamente</button>
+            <button class="btn" onclick="svuota()">Pulisci</button>
+          </div>
         </div>
+
+        <div class="box">
+          <h2>Testo pronto per Pages (Times New Roman 12)</h2>
+          <div id="output" contenteditable="true"></div>
+          <div class="actions">
+            <button class="btn primary" onclick="copiaPerPages()">Copia per Pages</button>
+            <button class="btn" onclick="copiaSoloTesto()">Copia solo testo</button>
+          </div>
+          <div class="log" id="log-formatta"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 2: FONTI E NOTE -->
+    <section id="tab-fonti" class="panel">
+      <div class="box">
+        <h2>Aggiungi libro, articolo o pagina web</h2>
+        <div class="form-grid">
+          <label class="field">Tipologia
+            <select id="f-tipo" onchange="aggiornaCampi()">
+              <option value="libro">Libro / Monografia</option>
+              <option value="articolo">Articolo / Rivista</option>
+              <option value="web">Pagina web / Sito</option>
+            </select>
+          </label>
+          <label class="field">Autore (es. Ferruccio Marotti)
+            <input type="text" id="f-autore" placeholder="Nome Cognome" />
+          </label>
+          <label class="field">Titolo
+            <input type="text" id="f-titolo" placeholder="Titolo del libro, articolo o pagina" />
+          </label>
+          <label class="field" id="wrap-citta">Città
+            <input type="text" id="f-citta" placeholder="Roma" />
+          </label>
+          <label class="field" id="wrap-editore">Editore
+            <input type="text" id="f-editore" placeholder="Bulzoni Editore" />
+          </label>
+          <label class="field" id="wrap-rivista" style="display:none;">Nome rivista
+            <input type="text" id="f-rivista" placeholder="Teatro e Critica" />
+          </label>
+          <label class="field" id="wrap-numero" style="display:none;">Numero / Fascicolo
+            <input type="text" id="f-numero" placeholder="n. 12" />
+          </label>
+          <label class="field" id="wrap-url" style="display:none;">Indirizzo web (URL)
+            <input type="url" id="f-url" placeholder="https://..." />
+          </label>
+          <label class="field" id="wrap-data" style="display:none;">Data consultazione
+            <input type="date" id="f-data" />
+          </label>
+          <label class="field">Anno
+            <input type="text" id="f-anno" placeholder="2024" />
+          </label>
+          <label class="field">Pagina/e (es. 52 o 131-135)
+            <input type="text" id="f-pagine" placeholder="52" />
+          </label>
+        </div>
+        <div class="actions">
+          <button class="btn primary" onclick="salvaFonte()">Salva fonte</button>
+          <button class="btn" onclick="esportaJSON()">Esporta backup</button>
+          <label class="btn" style="cursor:pointer;">
+            Importa backup
+            <input type="file" accept=".json" style="display:none;" onchange="importaJSON(event)" />
+          </label>
+        </div>
+        <div class="log" id="log-fonti"></div>
       </div>
 
       <div class="box">
-        <h2><span>Testo formattato (pronto per Word)</span></h2>
-        <div id="output" contenteditable="true"></div>
-        <div class="actions">
-          <button class="primary" onclick="copiaRichText()">Copia per Word (Rich Text)</button>
-          <button onclick="copiaSemplice()">Copia solo testo</button>
-        </div>
-        <div id="log"></div>
+        <h2>Le tue fonti salvate (pronte per le note in Pages)</h2>
+        <div id="lista-fonti"></div>
       </div>
-    </div>
+    </section>
   </div>
 
   <script>
+    const KEY = 'formattatesi_pages_v1';
+    let fonti = [];
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved) fonti = JSON.parse(saved);
+    } catch {}
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      if (name === 'fonti') renderFonti();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+    }
+
+    // --- FORMATTAZIONE ---
     function formatta() {
       let testo = document.getElementById('input').value;
       if (!testo.trim()) return;
-
       let correzioni = [];
 
-      // 1. Elimina spazi multipli
       if (/ {2,}/.test(testo)) {
         testo = testo.replace(/ {2,}/g, ' ');
         correzioni.push('spazi doppi');
       }
-
-      // 2. Elimina spazio dopo l'apostrofo (es. l' autore -> l'autore)
       if (/'\s+/.test(testo)) {
         testo = testo.replace(/'\s+/g, "'");
         correzioni.push('spazio dopo apostrofo');
       }
-
-      // 3. Spazio mancante dopo abbreviazioni (es. p.52 -> p. 52, S.Antonio -> S. Antonio)
       const abbrRegex = /\b(p|pp|cfr|cit|es|ecc|n|nn|vol|voll|cap|capp|art|par|parr|fig|figg|tav|tavv|sez|S)\.([A-Za-z0-9])/gi;
       if (abbrRegex.test(testo)) {
         testo = testo.replace(abbrRegex, '$1. $2');
         correzioni.push('spazi dopo abbreviazioni');
       }
-
-      // 4. Sostituisce op. cit. con cit.
       if (/\bop\.\s*cit\./i.test(testo)) {
         testo = testo.replace(/\bop\.\s*cit\./gi, 'cit.');
         correzioni.push('op. cit. → cit.');
       }
-
-      // 5. Trattini brevi isolati -> trattini lunghi (–)
       if (/ - /.test(testo)) {
         testo = testo.replace(/ - /g, ' – ');
         correzioni.push('trattini lunghi');
       }
-
-      // 6. Tre puntini -> puntini di sospensione / omissis pulito
       testo = testo.replace(/\[\s*\.\.\.\s*\]/g, '[...]');
-
-      // 7. Virgolette dritte -> virgolette alte curve “...”
       if (/"[^"]+"/.test(testo)) {
         testo = testo.replace(/"([^"]+)"/g, '“$1”');
         correzioni.push('virgolette curve');
       }
-
-      // 8. Correzione "d" eufonica (solo davanti alla stessa vocale)
-      const dEufonicaE = /\bed\s+(?!e\b|E\b)([aiouàìòùAIOUÀÌÒÙ])/g;
-      const dEufonicaA = /\bad\s+(?!a\b|A\b)([eiouèìòùEIOUÈÌÒÙ])/g;
-      if (dEufonicaE.test(testo) || dEufonicaA.test(testo)) {
-        testo = testo.replace(dEufonicaE, 'e $1').replace(dEufonicaA, 'a $1');
+      const dEufE = /\bed\s+(?!e\b|E\b)([aiouàìòùAIOUÀÌÒÙ])/g;
+      const dEufA = /\bad\s+(?!a\b|A\b)([eiouèìòùEIOUÈÌÒÙ])/g;
+      if (dEufE.test(testo) || dEufA.test(testo)) {
+        testo = testo.replace(dEufE, 'e $1').replace(dEufA, 'a $1');
         correzioni.push('d eufonica');
       }
 
-      // 9. Suddivide in paragrafi formattati in Times New Roman 12, rientro 0,5 cm
-      const paragrafi = testo
-        .split(/\n+/)
-        .map(p => p.trim())
-        .filter(Boolean);
-
-      const html = paragrafi
-        .map(p => `<p>${escapeHtml(p)}</p>`)
-        .join('');
-
-      document.getElementById('output').innerHTML = html;
-
-      document.getElementById('log').textContent = correzioni.length
+      const paragrafi = testo.split(/\n+/).map(p => p.trim()).filter(Boolean);
+      document.getElementById('output').innerHTML = paragrafi.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+      document.getElementById('log-formatta').textContent = correzioni.length
         ? 'Correzioni applicate: ' + correzioni.join(', ') + '.'
-        : 'Testo formattato! Nessuna anomalia automatica rilevata.';
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+        : 'Testo formattato!';
     }
 
     function svuota() {
       document.getElementById('input').value = '';
       document.getElementById('output').innerHTML = '';
-      document.getElementById('log').textContent = '';
+      document.getElementById('log-formatta').textContent = '';
     }
 
-    async function copiaRichText() {
-      const out = document.getElementById('output');
-      const html = `<div style="font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.5;text-align:justify;">${out.innerHTML}</div>`;
-      const plain = out.innerText;
+    async function copiaRich(html, plain, logId, msg) {
       try {
         await navigator.clipboard.write([
           new ClipboardItem({
@@ -238,16 +345,151 @@
             'text/plain': new Blob([plain], { type: 'text/plain' })
           })
         ]);
-        document.getElementById('log').textContent = 'Copiato in Rich Text! Incollalo direttamente su Word.';
       } catch {
-        copiaSemplice();
+        await navigator.clipboard.writeText(plain);
       }
+      document.getElementById(logId).textContent = msg;
     }
 
-    async function copiaSemplice() {
-      await navigator.clipboard.writeText(document.getElementById('output').innerText);
-      document.getElementById('log').textContent = 'Testo copiato negli appunti.';
+    function copiaPerPages() {
+      const out = document.getElementById('output');
+      const html = `<div style="font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.5;text-align:justify;">${out.innerHTML}</div>`;
+      copiaRich(html, out.innerText, 'log-formatta', 'Copiato! Incollalo direttamente in Pages.');
     }
+
+    function copiaSoloTesto() {
+      const out = document.getElementById('output');
+      navigator.clipboard.writeText(out.innerText);
+      document.getElementById('log-formatta').textContent = 'Testo semplice copiato.';
+    }
+
+    // --- FONTI & NOTE ---
+    function aggiornaCampi() {
+      const t = document.getElementById('f-tipo').value;
+      document.getElementById('wrap-citta').style.display = t === 'libro' ? 'flex' : 'none';
+      document.getElementById('wrap-editore').style.display = t === 'libro' ? 'flex' : 'none';
+      document.getElementById('wrap-rivista').style.display = t === 'articolo' ? 'flex' : 'none';
+      document.getElementById('wrap-numero').style.display = t === 'articolo' ? 'flex' : 'none';
+      document.getElementById('wrap-url').style.display = (t === 'web' || t === 'articolo') ? 'flex' : 'none';
+      document.getElementById('wrap-data').style.display = (t === 'web' || t === 'articolo') ? 'flex' : 'none';
+    }
+
+    function salvaFonte() {
+      const titolo = document.getElementById('f-titolo').value.trim();
+      if (!titolo) {
+        document.getElementById('log-fonti').textContent = 'Inserisci almeno il titolo.';
+        return;
+      }
+      fonti.unshift({
+        id: 'f-' + Date.now(),
+        tipo: document.getElementById('f-tipo').value,
+        autore: document.getElementById('f-autore').value.trim(),
+        titolo,
+        citta: document.getElementById('f-citta').value.trim(),
+        editore: document.getElementById('f-editore').value.trim(),
+        rivista: document.getElementById('f-rivista').value.trim(),
+        numero: document.getElementById('f-numero').value.trim(),
+        url: document.getElementById('f-url').value.trim(),
+        data: document.getElementById('f-data').value,
+        anno: document.getElementById('f-anno').value.trim(),
+        pagine: document.getElementById('f-pagine').value.trim()
+      });
+      localStorage.setItem(KEY, JSON.stringify(fonti));
+      ['f-autore','f-titolo','f-citta','f-editore','f-rivista','f-numero','f-url','f-data','f-anno','f-pagine'].forEach(id => document.getElementById(id).value = '');
+      renderFonti();
+      document.getElementById('log-fonti').textContent = 'Fonte salvata!';
+    }
+
+    function eliminaFonte(id) {
+      fonti = fonti.filter(f => f.id !== id);
+      localStorage.setItem(KEY, JSON.stringify(fonti));
+      renderFonti();
+    }
+
+    function generaNotaHtml(f, modo) {
+      const pag = f.pagine ? (f.pagine.includes('-') ? `, pp. ${escapeHtml(f.pagine)}` : `, p. ${escapeHtml(f.pagine)}`) : '';
+      if (modo === 'ibidem') return `<i>Ibidem</i>.`;
+      if (modo === 'ivi') return `Ivi${pag}.`;
+      const au = f.autore ? `${escapeHtml(f.autore)}, ` : '';
+      if (modo === 'cit') return `${au}<i>${escapeHtml(f.titolo)}</i>, cit.${pag}.`;
+
+      if (f.tipo === 'libro') {
+        const pub = [f.citta, f.editore, f.anno].filter(Boolean).map(escapeHtml).join(', ');
+        return `${au}<i>${escapeHtml(f.titolo)}</i>${pub ? ', ' + pub : ''}${pag}.`;
+      }
+      if (f.tipo === 'articolo') {
+        const iss = [f.numero, f.anno].filter(Boolean).map(escapeHtml).join(', ');
+        const web = f.url ? `, ${escapeHtml(f.url)}` : '';
+        const acc = f.data ? `, consultato il ${f.data.split('-').reverse().join('/')}` : '';
+        return `${au}<i>${escapeHtml(f.titolo)}</i>${f.rivista ? ', in «' + escapeHtml(f.rivista) + '»' : ''}${iss ? ', ' + iss : ''}${pag}${web}${acc}.`;
+      }
+      const acc = f.data ? `, consultato il ${f.data.split('-').reverse().join('/')}` : '';
+      return `${au}<i>${escapeHtml(f.titolo)}</i>${f.url ? ', ' + escapeHtml(f.url) : ''}${acc}.`;
+    }
+
+    function copiaNota(id, modo) {
+      const f = fonti.find(x => x.id === id);
+      if (!f) return;
+      const htmlNota = generaNotaHtml(f, modo);
+      const wrap = `<span style="font-family:'Times New Roman',Times,serif;font-size:10pt;">${htmlNota}</span>`;
+      const temp = document.createElement('div');
+      temp.innerHTML = htmlNota;
+      copiaRich(wrap, temp.innerText, 'log-fonti', `Nota (${modo}) copiata! Incollala a piè di pagina in Pages.`);
+    }
+
+    function renderFonti() {
+      const el = document.getElementById('lista-fonti');
+      if (!fonti.length) {
+        el.innerHTML = '<p style="color:#5c667a;margin:0;">Nessuna fonte salvata. Aggiungi il primo libro, articolo o sito qui sopra.</p>';
+        return;
+      }
+      el.innerHTML = fonti.map(f => `
+        <div class="source-card">
+          <div class="source-meta">${f.tipo.toUpperCase()}${f.anno ? ' • ' + escapeHtml(f.anno) : ''}</div>
+          <div class="note-preview">${generaNotaHtml(f, 'prima')}</div>
+          <div class="actions" style="margin-top:6px;">
+            <button class="btn sm primary" onclick="copiaNota('${f.id}', 'prima')">Copia nota</button>
+            <button class="btn sm" onclick="copiaNota('${f.id}', 'cit')">Copia cit.</button>
+            <button class="btn sm" onclick="copiaNota('${f.id}', 'ivi')">Copia Ivi</button>
+            <button class="btn sm" onclick="copiaNota('${f.id}', 'ibidem')">Copia Ibidem</button>
+            <button class="btn sm danger" onclick="eliminaFonte('${f.id}')">Elimina</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function esportaJSON() {
+      const blob = new Blob([JSON.stringify(fonti, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'fonti-tesi.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importaJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const data = JSON.parse(r.result);
+          if (Array.isArray(data)) {
+            fonti = data;
+            localStorage.setItem(KEY, JSON.stringify(fonti));
+            renderFonti();
+            document.getElementById('log-fonti').textContent = 'Backup importato!';
+          }
+        } catch {
+          document.getElementById('log-fonti').textContent = 'File non valido.';
+        }
+      };
+      r.readAsText(file);
+    }
+
+    aggiornaCampi();
+    renderFonti();
   </script>
 </body>
 </html>
